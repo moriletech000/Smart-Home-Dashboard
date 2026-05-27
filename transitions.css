@@ -1,0 +1,195 @@
+/* ===================================
+   Page Transition Animations
+   Smooth Slide-In Effects
+   =================================== */
+
+/* Page transition container */
+.page-transition {
+    animation: slideIn 0.5s cubic-bezier(0.4, 0, 0.2, 1) forwards;
+}
+
+/* Slide in from right */
+@keyframes slideIn {
+    from {
+        opacity: 0;
+        transform: translateX(30px);
+    }
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+/* Slide out to left */
+@keyframes slideOut {
+    from {
+        opacity: 1;
+        transform: translateX(0);
+    }
+    to {
+        opacity: 0;
+        transform: translateX(-30px);
+    }
+}
+
+/* Fade transition for quick switches */
+.page-fade {
+    animation: fadeIn 0.4s ease-in-out forwards;
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+    }
+    to {
+        opacity: 1;
+    }
+}
+
+/* Navigation link active state animation */
+.nav-item {
+    position: relative;
+    overflow: hidden;
+}
+
+.nav-item::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.3), transparent);
+    transition: left 0.5s ease;
+}
+
+.nav-item:hover::after {
+    left: 100%;
+}
+
+/* Smooth page load animation */
+.dashboard-container {
+    animation: containerFadeIn 0.6s ease-in-out;
+}
+
+@keyframes containerFadeIn {
+    from {
+        opacity: 0;
+    }
+    to {
+        opacity: 1;
+    }
+}
+
+/* Card stagger animation */
+.device-detail-card,
+.automation-card,
+.metric-card {
+    animation: cardSlideUp 0.5s ease-out backwards;
+}
+
+.device-detail-card:nth-child(1),
+.automation-card:nth-child(1),
+.metric-card:nth-child(1) {
+    animation-delay: 0.1s;
+}
+
+.device-detail-card:nth-child(2),
+.automation-card:nth-child(2),
+.metric-card:nth-child(2) {
+    animation-delay: 0.15s;
+}
+
+.device-detail-card:nth-child(3),
+.automation-card:nth-child(3),
+.metric-card:nth-child(3) {
+    animation-delay: 0.2s;
+}
+
+.device-detail-card:nth-child(4),
+.automation-card:nth-child(4),
+.metric-card:nth-child(4) {
+    animation-delay: 0.25s;
+}
+
+.device-detail-card:nth-child(5),
+.automation-card:nth-child(5) {
+    animation-delay: 0.3s;
+}
+
+.device-detail-card:nth-child(6),
+.automation-card:nth-child(6) {
+    animation-delay: 0.35s;
+}
+
+.device-detail-card:nth-child(7) {
+    animation-delay: 0.4s;
+}
+
+.device-detail-card:nth-child(8) {
+    animation-delay: 0.45s;
+}
+
+@keyframes cardSlideUp {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Header animation */
+.top-header {
+    animation: headerSlideDown 0.5s ease-out;
+}
+
+@keyframes headerSlideDown {
+    from {
+        opacity: 0;
+        transform: translateY(-20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Filter tabs animation */
+.filter-tabs {
+    animation: fadeInUp 0.5s ease-out 0.2s backwards;
+}
+
+@keyframes fadeInUp {
+    from {
+        opacity: 0;
+        transform: translateY(10px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Smooth transitions for all interactive elements */
+.nav-item,
+.filter-tab,
+.device-detail-card,
+.automation-card,
+.icon-btn,
+.toggle-switch {
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* Reduce motion for accessibility */
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+    }
+}
